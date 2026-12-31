@@ -67,7 +67,7 @@ case "${1:-help}" in
     supervise)      shift; exec "$SCRIPT_DIR/mosaic-supervise" "$@" ;;
     service)        shift; exec "$SCRIPT_DIR/mosaic-service.sh" "$@" ;;
     version|-v|--version)
-        echo "mosaic v0.7.0"
+        echo "mosaic v0.8.0"
         ;;
     help|-h|--help)
         usage
