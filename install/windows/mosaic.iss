@@ -22,7 +22,7 @@
 ; ═══════════════════════════════════════════════════════════
 
 #ifndef MosaicVersion
-  #define MosaicVersion "0.6.0"
+  #define MosaicVersion "0.8.0"
 #endif
 #ifndef MosaicStageDir
   #define MosaicStageDir "..\..\dist\mosaic-" + MosaicVersion + "-windows-x86_64"

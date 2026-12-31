@@ -71,7 +71,7 @@ jobs:
           set -e
           sudo apt-get update -qq
           sudo apt-get install -y build-essential libgc-dev libssl-dev libnghttp2-dev
-          AMC_TAG=v0.8.74
+          AMC_TAG=v0.9.12
           curl -sSL -o amc.tar.gz \
             "https://github.com/amalgame-lang/Amalgame/releases/download/${AMC_TAG}/amc-${AMC_TAG#v}-linux-x86_64.tar.gz"
           mkdir -p "$HOME/amc" && tar -xzf amc.tar.gz -C "$HOME/amc" --strip-components=1
@@ -155,7 +155,7 @@ jobs:
           BREW="$(brew --prefix)"
           export CPATH="$BREW/include:$(brew --prefix openssl@3)/include${CPATH:+:$CPATH}"
           export LIBRARY_PATH="$BREW/lib:$(brew --prefix openssl@3)/lib${LIBRARY_PATH:+:$LIBRARY_PATH}"
-          AMC_TAG=v0.8.74
+          AMC_TAG=v0.9.12
           curl -sSL -o amc.tar.gz \
             "https://github.com/amalgame-lang/Amalgame/releases/download/${AMC_TAG}/amc-${AMC_TAG#v}-macos-arm64.tar.gz"
           mkdir -p "$HOME/amc" && tar -xzf amc.tar.gz -C "$HOME/amc" --strip-components=1
@@ -346,6 +346,8 @@ jobs:
     name: Publish GitHub Release
     runs-on: ubuntu-22.04
     needs: [build-linux, build-macos, build-windows, build-windows-installer]
+    # A manual run tests the builds only; a pushed tag publishes.
+    if: github.event_name == 'push'
     permissions:
       contents: write   # required by softprops/action-gh-release
     timeout-minutes: 5
